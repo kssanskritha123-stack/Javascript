@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Quote Generator</title>
+</head>
+<body>
+
+<h2 id="quote">Click the button to get a quote</h2>
+<button onclick="showQuote()">New Quote</button>
+
+<script>
+let quotes = [
+    "Believe in yourself.",
+    "Practice makes perfect.",
+    "Success is not final.",
+    "Never stop learning.",
+    "Dream big and work hard."
+];
+
+function showQuote() {
+    let index = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").innerHTML = quotes[index];
+}
+</script>
+
+</body>
+</html>

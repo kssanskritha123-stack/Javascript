@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List</title>
+</head>
+<body>
+
+<input type="text" id="task">
+<button onclick="addTask()">Add</button>
+
+<table border="1" id="todoTable">
+    <tr>
+        <th>Task</th>
+        <th>Actions</th>
+    </tr>
+</table>
+
+<script>
+function addTask() {
+    let task = document.getElementById("task").value;
+
+    if(task === "") return;
+
+    let table = document.getElementById("todoTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = task;
+
+    row.insertCell(1).innerHTML =
+        '<button onclick="editTask(this)">Edit</button> ' +
+        '<button onclick="deleteTask(this)">Delete</button>';
+
+    document.getElementById("task").value = "";
+}
+
+function deleteTask(btn) {
+    btn.parentNode.parentNode.remove();
+}
+
+function editTask(btn) {
+    let row = btn.parentNode.parentNode;
+    let cell = row.cells[0];
+
+    let newTask = prompt("Update Task", cell.innerHTML);
+
+    if(newTask)
+        cell.innerHTML = newTask;
+}
+</script>
+
+</body>
+</html>
